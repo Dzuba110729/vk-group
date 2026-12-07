@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+<channel><title>Тест</title>
+<item><title>Вышла новая версия Linux с поддержкой нового железа</title>
+<link>https://example.com/news/1</link><pubDate>Tue, 03 Nov 2026 08:00:00 +0300</pubDate>
+<description>&lt;p&gt;Ядро &lt;b&gt;Linux&lt;/b&gt; получило обновление.&lt;/p&gt;&lt;script&gt;x()&lt;/script&gt;&lt;p&gt;Подробности&amp;nbsp;ниже.&lt;/p&gt;</description>
+<media:content url="https://example.com/img/1.jpg" medium="image"/></item>
+<item><title>Новая нейросеть научилась рисовать</title>
+<link>https://example.com/news/2</link><pubDate>Tue, 03 Nov 2026 06:00:00 +0300</pubDate>
+<description>Кратко.</description>
+<enclosure url="https://example.com/img/2.png" type="image/png" length="1"/></item>
+<item><title>Запись без картинки</title>
+<link>https://example.com/news/3</link><pubDate>Mon, 02 Nov 2026 10:00:00 +0300</pubDate>
+<description>&lt;img src="https://example.com/img/3.jpg"/&gt; Текст с картинкой внутри.</description></item>
+<item><title>Пустой enclosure как у CNews</title>
+<link>https://example.com/news/4</link><description>Описание</description>
+<enclosure url="" type="image/jpeg"/></item>
+<item><title></title><link>https://example.com/news/5</link></item>
+</channel></rss>

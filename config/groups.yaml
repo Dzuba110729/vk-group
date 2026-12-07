@@ -1,0 +1,129 @@
+groups:
+  - key: it-news
+    rotate_image_style: true
+    id: 0
+    title: IT-новости
+    topic: Общие IT-новости
+    kind: news
+    sources:
+      - https://habr.com/ru/rss/news/?fl=ru
+      - https://www.cnews.ru/inc/rss/news.xml
+      - https://3dnews.ru/news/rss/
+      - https://www.ixbt.com/export/news.rss
+      - https://techcrunch.com/feed/
+    keywords: [IT, технологии, смартфон, процессор, видеокарта, Windows, Linux, Android, iPhone, Apple, Google, Microsoft, Яндекс, робот, спутник, кибербезопасность, взлом, утечка, стартап, чип, разработчик, софт]
+    image_style: "modern tech illustration, clean, vibrant colors"
+    slots: ["09:00"]
+  - key: ai-news
+    rotate_image_style: true
+    id: 0
+    title: ИИ и нейросети
+    topic: Новости ИИ и нейросетей для разработчиков
+    kind: news
+    sources:
+      - https://www.theverge.com/rss/ai-artificial-intelligence/index.xml
+      - https://habr.com/ru/rss/hubs/artificial_intelligence/articles/?fl=ru
+    keywords: [ИИ, нейросеть, нейросети, искусственный интеллект, GPT, OpenAI, Claude, Anthropic, Gemini, LLM, модель, ChatGPT, agent, AI, machine learning, Nvidia, генерация, разработчик]
+    image_style: "futuristic neural network illustration, blue and purple"
+    slots: ["11:00"]
+  - key: humor
+    rotate_image_style: true
+    id: 0
+    title: Юмор
+    topic: Шутки по рубрикам, генерируются ИИ
+    kind: humor
+    sources: []
+    # мемный стиль: FLUX слаб в анатомии и лицах, поэтому один милый герой (животное/предмет), простая сцена
+    image_style: "sticker-style meme cartoon, thick black outline, flat bright colors, one cute animal or object as the hero, simple plain background, large empty space at the bottom"
+    brand_style: "sticker-style cartoon, thick black outline, flat bright colors, one cute animal or object as the hero in the center, simple plain background"
+    slots: ["12:00"]
+  - key: cards
+    rotate_image_style: true
+    id: 0
+    title: Открытки
+    topic: Тёплые открытки — дружба, поддержка, благодарность, радость, уют, времена года и праздники
+    kind: cards
+    sources: []
+    image_style: "cartoon postcard, warm colors, soft light"
+    slots: ["08:00"]
+  - key: cars
+    id: 0
+    title: Новые автомобили
+    topic: Новинки автомобильного рынка
+    kind: news
+    sources:
+      # заменены: autonews.ru/rss и drom.ru/rss отдают 404, motor.ru/rss — не RSS (HTML)
+      - https://motor.ru/exports/rss
+      - https://www.kolesa.ru/export/rss.xml
+      - https://auto.mail.ru/rss/
+      - https://www.carscoops.com/feed/
+      - https://www.motor1.com/rss/news/all/
+    keywords: [автомобиль, новинка, электромобиль, кроссовер, седан, дебют, премьера, Toyota, BMW, Tesla, Lada, Haval, Geely, Chery, EV, hybrid, concept, SUV, launch, debut, review, тест-драйв]
+    image_style: "photorealistic scenery, cinematic golden hour light, wide shot"  # только для кадра без машин
+    # ФОТО ИСТОЧНИКА: по умолчанию берём фото из новости (RSS image_url / og:image) — только так на картинке
+    # гарантированно та самая марка (FLUX путает эмблемы). Это осознанный риск авторских прав: фото чужое,
+    # в пост добавляется подпись photo_credit. Поставьте false — тогда всегда генерация обобщённого кадра.
+    # Фото берётся только если подходит по качеству (от photo_min_side px, не логотип/баннер, до 8 МБ);
+    # Нет фото — берётся следующая новость из топа (до photo_tries штук). Если фото нет ни у кого, пост
+    # ПРОПУСКАЕТСЯ: FLUX не умеет рисовать конкретные кузова и тянется к узнаваемым маркам (видели решётку BMW).
+    # allow_generated_image: true — вместо пропуска рисуется кадр БЕЗ машин (дорога на закате, город, зарядка).
+    use_source_photo: true
+    photo_credit: "Фото: источник"
+    photo_min_side: 700
+    photo_tries: 8
+    allow_generated_image: false
+    strip_brands: true
+    slots: ["10:00"]
+    llm_provider: null    # опц. переопределение провайдера для группы
+  - key: healthy-living
+    rotate_image_style: true
+    enabled: true
+    id: 0
+    title: "Здоровый образ жизни"
+    topic: "Сон, движение, прогулки, отдых и повседневные привычки для взрослых"
+    kind: news
+    sources:
+      - https://www.nih.gov/nih-research-matters/feed.xml
+      - https://www.sciencedaily.com/rss/health_medicine/fitness.xml
+      - https://www.sciencedaily.com/rss/mind_brain/sleep_disorders.xml
+      - https://medlineplus.gov/feeds/topics/healthysleep.xml
+      - https://medlineplus.gov/feeds/topics/exerciseandphysicalfitness.xml
+    keywords: [sleep, exercise, walking, physical activity, fitness, circadian, сон, движение, прогулки]
+    require_keywords: true
+    editorial_rules: >-
+      Просветительский пост по фактам источника, 400–750 символов. Фокус — сон,
+      движение и отдых; разборы еды и нутриентов оставь группе о питании.
+      Один понятный вопрос на пост. Не выдавай обзор исследования за доказанную
+      причинность или универсальное правило; указывай ограничения, если они есть
+      в источнике. Если фактов мало, отклони пост, не достраивай его из памяти.
+      Никаких диагнозов, лечения, схем тренировок при заболеваниях, назначений,
+      дозировок, БАДов, детокса, обещаний похудения и стыда за тело.
+    image_style: "warm editorial illustration of an everyday walking or rest scene, sage green and cream, no text, no medical symbols"
+    brand_style: "contemporary sculptural 3D, matte cobalt ribbon loop, aqua and coral accents, pale ice blue background, no text"
+    slots: ["13:00"]
+  - key: nutrition
+    rotate_image_style: true
+    enabled: true
+    id: 0
+    title: "Нутрициология"
+    topic: "Продукты, состав еды, маркировка, пищевые привычки и доказательный разбор мифов о питании"
+    kind: news
+    sources:
+      - https://www.nih.gov/nih-research-matters/feed.xml
+      - https://www.sciencedaily.com/rss/health_medicine/nutrition.xml
+      - https://medlineplus.gov/feeds/topics/nutrition.xml
+      - https://medlineplus.gov/feeds/topics/foodlabeling.xml
+    keywords: [nutrition, food, dietary, diet, label, coffee, fiber, protein, whole grain, vegetable, fruit, sugar, питание, продукты, маркировка]
+    require_keywords: true
+    editorial_rules: >-
+      Просветительский пост по фактам источника, 400–750 символов. Фокус — еда,
+      продукты, нутриенты и этикетки; сон и тренировки оставь группе ЗОЖ.
+      Чередуй доступные по источникам форматы: разбор продукта, этикетки, мифа,
+      объяснение термина. Не дели еду на плохую и хорошую, не запугивай составами.
+      Не превращай наблюдаемую связь в причинность. Если фактов мало, отклони
+      пост, не достраивай его из памяти. Никаких лечебных диет, диагнозов,
+      норм калорий для читателя, дозировок, назначений витаминов и БАДов,
+      детокса, обещаний похудения и рекламы добавок.
+    image_style: "clean editorial food still life, varied everyday ingredients, warm terracotta and cream, no text, no brands"
+    brand_style: "minimal rounded plate and grain illustration, terracotta and cream, no text"
+    slots: ["14:00"]

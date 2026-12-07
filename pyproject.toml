@@ -1,0 +1,33 @@
+[project]
+name = "vk-group"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "feedparser>=6.0.14",
+    "httpx>=0.28.1",
+    "pillow>=13.0.0",
+    "pydantic>=2.14.2",
+    "python-dotenv>=1.2.4",
+    "python-telegram-bot>=22.8",
+    "pyyaml>=6.0.3",
+    "rapidfuzz>=3.14.6",
+    "vk-api>=11.10.1",
+]
+
+[project.optional-dependencies]
+openai = ["openai>=1.0"]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "ruff>=0.17.3",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+addopts = "-m 'not live'"
+markers = ["live: реальные вызовы (claude -p, живые RSS-ленты; нужна сеть)"]
+
+[tool.ruff]
+line-length = 100

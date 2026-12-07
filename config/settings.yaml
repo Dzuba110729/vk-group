@@ -1,0 +1,30 @@
+publisher: export
+lidfly_connection_id: ""
+browser:                 # legacy-настройки; используются только при publisher: browser
+  model: sonnet
+  timeout_sec: 420
+  pause_min_sec: 20     # пауза между постами, чтобы не провоцировать антибот ВК
+  pause_max_sec: 60
+  max_posts_per_run: 6
+llm:
+  provider: codex         # claude | codex | openai_api
+  fallback: none          # none | claude | codex | openai_api
+  codex_model: ""         # модель по умолчанию CLI; вход по существующей подписке
+  timeout_sec: 240
+images:
+  provider: codex         # встроенный image_gen через Codex, без локальной модели
+  codex_model: ""
+  width: 1024
+  height: 1024
+  timeout_sec: 600
+  text_retries: 2
+  final_size: 1080
+schedule:
+  plan_ahead_hours: 24
+  plan_time: "05:30"      # launchd запускает plan-day; pmset будит Mac на 10 минут раньше
+  run_timeout_min: 90     # общий таймаут прогона: дольше — прерываем и шлём алерт
+  timezone: Europe/Moscow
+paths:
+  db: data/app.db
+  logs: logs
+  out: out

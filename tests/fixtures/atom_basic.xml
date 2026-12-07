@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+<title>Atom тест</title>
+<entry><title>OpenAI представила новую модель</title>
+<link rel="alternate" href="https://example.org/a/1"/>
+<updated>2026-11-03T05:00:00Z</updated>
+<content type="html">&lt;p&gt;Компания показала модель.&lt;/p&gt;&lt;img src="https://example.org/i/1.jpg"/&gt;</content></entry>
+<entry><title>OpenAI показала новую модель ИИ</title>
+<link rel="alternate" href="https://example.org/a/2"/>
+<updated>2026-11-03T04:00:00Z</updated><summary>Дубль по смыслу</summary></entry>
+</feed>
